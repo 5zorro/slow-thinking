@@ -20,7 +20,9 @@ default:
    the explanations, and pick the cheapest check that tells them apart.
 4. **Carry on with those checks itself**, lookups before new runs. It stops for the
    user only when a check is costly or irreversible, when the goal or the measuring
-   stick would change, or when a miss survives slow thinking.
+   stick would change, or when a miss survives slow thinking. Before that last stop it
+   searches for a proxy: an earlier case with the same mechanism and a known outcome,
+   found through an association web built by subagents that aren't told the question.
 5. **Keep going when no one is there.** In scheduled tasks or relays of sessions, it
    never stops the run. After a miss that survives slow thinking, a fresh subagent
    lists the load-bearing assumptions behind every attempt so far, and the next

@@ -104,6 +104,11 @@ ranks; and coding misses now start a log entry, so a streak can be read in codin
 - The unattended escalation (a fresh subagent lists the load-bearing assumptions so
   the run can go on) is untested. It was added after this week, on two grounds: the
   stops described in section 3, and the fresh reviewer's record in section 4.
+- The proxy search after a miss that survives slow thinking, and the "Assumes:" line in
+  each log entry, are untested. Both were added on reasoning alone: a proxy is a wider
+  form of slow thinking's step 5 (an analogous case with a known answer), and the
+  "Assumes:" line gives the assumption list in the unattended escalation something to
+  read.
 
 - Whether triggering slow thinking after the *first* miss would do better. Two misses
   is what was measured.

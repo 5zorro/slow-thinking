@@ -17,7 +17,8 @@ itself instead of handing it back to the user.
   append every prediction to the project's predictions log, then one line in chat
   pointing to it.
 - The log is `predictions.md` at the project root: one entry per prediction (date,
-  question, the prediction line, then HIT or MISS), newest at the bottom. Create it
+  question, the prediction line, an "Assumes:" line naming the one or two beliefs that
+  would flip the prediction if false, then HIT or MISS), newest at the bottom. Create it
   the first time a project needs it. In a public repository, keep it private
   (gitignore it). If the project also writes predictions into its plans, keep doing
   that, and add the log entry with a link: the log is the one place a streak of
@@ -58,11 +59,44 @@ Stop and hand the decision to the user only when:
   it costs and what it would settle);
 - slow thinking concludes that the goal or the measuring stick should change (moving
   the goalposts is the user's call: explain the cause first);
-- a check after slow thinking also misses. Then consult an expert before one last
-  attempt: the user, or an expert persona with researched notes for that field (see
-  "Unknown unknowns"). If the last attempt misses too, stop and hand the user a short
-  decision card: the question, the options, the measured facts, and what each option
-  would cost.
+- a check after slow thinking also misses. Then run a proxy search (below), and if its
+  predictions miss too, consult an expert before one last attempt: the user, or an
+  expert persona with researched notes for that field (see "Unknown unknowns"). If the
+  last attempt misses too, stop and hand the user a short decision card: the question,
+  the options, the measured facts, and what each option would cost.
+
+#### Proxy search (when slow thinking fails)
+
+When a check after slow thinking misses, often nothing in view behaves like the
+question. Step 5 looked for an analogous case you already knew; this goes wide to find
+one you didn't. Untested: added on reasoning alone (see EVIDENCE.md).
+
+Example: in the 1990s, to time a loan for a cell-phone factory, use fax-machine
+adoption, an earlier device with the same network effect (each one is worth more as
+more people own one) whose adoption curve is on record.
+
+1. **Name the target and its driver:** the quantity or behaviour you can't predict, and
+   the mechanism you believe drives it.
+2. **Build a blinded association web** around the target. You list about 8 direct
+   associations (objects, processes, earlier events, other fields). A fresh
+   general-purpose subagent, not told the target, gives each up to 5 associations of
+   its own; a second fresh subagent, also not told, gives each of those up to 2.
+   Blinding keeps the web from collapsing back to the obvious. Use one subagent per
+   layer; a cheaper model is fine.
+3. **Screen every node.** It is a candidate only if you can name the mechanism it
+   shares with the target, its known outcome (in data or a source you can name), and
+   where it differs from the target, with the direction each difference should push
+   the answer.
+4. **Backtest the best 2-3:** would each have predicted a case whose answer is known,
+   including the results already logged on this question? Drop those that fail.
+5. **Predict from the survivors**, each with its own prediction and log entry, which
+   adds: "Proxy: <name>. Shared mechanism: <...>. Known outcome: <source>. Differs:
+   <difference → which way it moves the answer>." The shared mechanism goes on the
+   "Assumes:" line. When surviving proxies disagree, the spread is the uncertainty: say
+   which difference explains it.
+
+If no candidate survives the screen or the backtest, say so in the log and go on to the
+next step.
 
 #### When no one is there to ask (unattended runs)
 
@@ -70,7 +104,8 @@ In scheduled or relay work, where sessions run one after another with no user pr
 don't stop the run at these points. A run is unattended when its prompt or the
 project's instructions say so; without that, assume the user is there. Instead:
 
-- **A miss after slow thinking:** start a fresh general-purpose subagent (never a fork,
+- **A miss after slow thinking:** run the proxy search first. If its predictions miss
+  too, or no proxy survives, start a fresh general-purpose subagent (never a fork,
   which would inherit your assumptions). Give it the question and the log entries of
   every attempt on it, fast and slow, but not your current favourite explanation. Ask
   it for every load-bearing assumption behind those attempts: what each attempt took
