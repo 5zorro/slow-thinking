@@ -1,0 +1,10 @@
+# Private, kept local: notes, prediction logs, per-tool agent files
+openitems.md
+predictions.md
+CLAUDE.md
+.claude/
+.cursor/
+.codex/
+.aider*
+.windsurf/
+.continue/
