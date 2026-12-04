@@ -82,6 +82,9 @@ text.
 - [mece-alien-brainstorm](https://github.com/5zorro/mece-alien-brainstorm): when no
   explanation on the slow-thinking map survives its check and the question has a
   research literature, the rules point there to look across fields.
+- [joke-web](https://github.com/5zorro/joke-web): uses the same blinded association
+  web as the proxy search, to produce raw material for comedy, content, or a stuck
+  problem.
 - [precompact-review](https://github.com/5zorro/precompact-review): a two-reviewer check
   before a long session compacts; it writes the predictions for runs still in progress
   into the same predictions log.
