@@ -1,9 +1,14 @@
 # slow-thinking
 
+Skill for a LLM to distinguish between fast thinking errors and fast thinking efficiency & expertise.
+The LLM will pause and make a prediction before doing a test, if it "MISS"es twice, then it engages
+"slow thinking". The human reviewer can then see the areas of genius of the LLM and the areas where
+additional guidance needs a human to judge.
+
 Instructions that stop a coding or research agent from working by guess and check.
 
 Left alone, an agent like Claude Code tries a fix, runs it, and tries another: fast
-thinking, applied over and over. These rules make it do four things it doesn't do by
+thinking, applied over and over. These rules make it do five things it doesn't do by
 default:
 
 1. **Predict before every test that matters**, in one line that names the result, the
