@@ -82,7 +82,9 @@ more people own one) whose adoption curve is on record.
    general-purpose subagent, not told the target, gives each up to 5 associations of
    its own; a second fresh subagent, also not told, gives each of those up to 2.
    Blinding keeps the web from collapsing back to the obvious. Use one subagent per
-   layer; a cheaper model is fine.
+   layer, on the cheapest model at low effort (for Claude, Haiku): the associations
+   don't need to be smart, only many and unprimed. The screening below is where the
+   thinking goes.
 3. **Screen every node.** It is a candidate only if you can name the mechanism it
    shares with the target, its known outcome (in data or a source you can name), and
    where it differs from the target, with the direction each difference should push
