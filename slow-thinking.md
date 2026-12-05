@@ -78,12 +78,15 @@ more people own one) whose adoption curve is on record.
 1. **Name the target and its driver:** the quantity or behaviour you can't predict, and
    the mechanism you believe drives it.
 2. **Build a blinded association web** around the target. You list about 8 direct
-   associations (objects, processes, earlier events, other fields). A fresh
-   general-purpose subagent, not told the target, gives each up to 5 associations of
-   its own; a second fresh subagent, also not told, gives each of those up to 2.
-   Blinding keeps the web from collapsing back to the obvious. Use one subagent per
-   layer, on the cheapest model at low effort (for Claude, Haiku): the associations
-   don't need to be smart, only many and unprimed. The screening below is where the
+   associations (objects, processes, earlier events, other fields). Each is expanded
+   into up to 5 associations, and each of those into up to 2, by **one fresh call per
+   word that sees only that word**: not the target, not its siblings (a list of
+   siblings gives the topic away), not earlier answers. Blinding keeps the web from
+   collapsing back to the obvious. The calls don't need to be smart, only many and
+   unprimed: a small local model at high temperature suits them best
+   ([joke-web](https://github.com/5zorro/joke-web)'s `scripts/blind_web.py` does this
+   with Ollama). Without one, use a fresh subagent per word on the cheapest model at
+   low effort (for Claude, Haiku), about 50 of them. The screening below is where the
    thinking goes.
 3. **Screen every node.** It is a candidate only if you can name the mechanism it
    shares with the target, its known outcome (in data or a source you can name), and
