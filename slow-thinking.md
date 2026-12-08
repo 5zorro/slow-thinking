@@ -84,8 +84,8 @@ more people own one) whose adoption curve is on record.
    siblings gives the topic away), not earlier answers. Blinding keeps the web from
    collapsing back to the obvious. The calls don't need to be smart, only many and
    unprimed: a small local model at high temperature suits them best
-   ([joke-web](https://github.com/5zorro/joke-web)'s `scripts/blind_web.py` does this
-   with Ollama). Without one, use a fresh subagent per word on the cheapest model at
+   ([joke-web](https://github.com/5zorro/joke-web)'s
+   `skills/joke-web/scripts/blind_web.py` does this with Ollama). Without one, use a fresh subagent per word on the cheapest model at
    low effort (for Claude, Haiku), about 50 of them. The screening below is where the
    thinking goes. Screen your own starting words as carefully as the web's
    (EVIDENCE.md says why).
