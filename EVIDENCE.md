@@ -104,11 +104,19 @@ ranks; and coding misses now start a log entry, so a streak can be read in codin
 - The unattended escalation (a fresh subagent lists the load-bearing assumptions so
   the run can go on) is untested. It was added after this week, on two grounds: the
   stops described in section 3, and the fresh reviewer's record in section 4.
-- The proxy search after a miss that survives slow thinking, and the "Assumes:" line in
-  each log entry, are untested. Both were added on reasoning alone: a proxy is a wider
-  form of slow thinking's step 5 (an analogous case with a known answer), and the
-  "Assumes:" line gives the assumption list in the unattended escalation something to
-  read.
+- The "Assumes:" line in each log entry is untested. It was added on reasoning alone:
+  it gives the assumption list in the unattended escalation something to read.
+- The proxy search has two uses so far (2026-12-06, both inside unattended legs of one
+  simulation project, gemma4 on local Ollama, about 20 s per web). Each search kept
+  2 of its 8 starting words after the screen and backtest; the kept proxies' new
+  predictions went 4 HIT, 1 MISS, and both searches ended in a decision card. The
+  method worked twice, but the credit goes mostly to the agent: **every proxy that
+  survived was one of the 8 starting words the agent wrote while knowing the target**,
+  and none of about 240 blind words became one. The blind second layer helped by
+  naming the mechanism (the agent's labels for both survivors in one search were
+  layer-2 words); the third layer drifted into mood words. Open assumption: blinding
+  adds little to proxy search. The test that would settle it: on a later search, blind
+  the first layer too (or drop layer 3) and compare what survives.
 
 - Whether triggering slow thinking after the *first* miss would do better. Two misses
   is what was measured.
