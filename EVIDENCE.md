@@ -104,9 +104,15 @@ ranks; and coding misses now start a log entry, so a streak can be read in codin
 - The unattended escalation (a fresh subagent lists the load-bearing assumptions so
   the run can go on) is untested. It was added after this week, on two grounds: the
   stops described in section 3, and the fresh reviewer's record in section 4.
-- Preferring a small local model at high temperature over subagents for the web is
-  untested: chosen on reasoning (no per-call cost, fresh by construction, temperature
-  control), not compared.
+- Preferring a small local model at high temperature over subagents for the web was
+  chosen on reasoning (no per-call cost, fresh by construction, temperature control).
+  One comparison since, for jokes rather than proxies (joke-web's
+  [evidence](https://github.com/5zorro/joke-web/blob/main/evidence/README.md), test 2):
+  webs from Haiku subagents at low effort gave as much variety as `gemma4:12b` webs (45
+  and 43 distinct premises per 60 jokes), but about 1 Haiku reply in 4 repeated the
+  word it was given, so its webs came out smaller (113-114 words against 128), and the
+  94 subagents had to be started one by one from the main session. Not yet compared for
+  proxy search.
 - The "Assumes:" line in each log entry is untested. It was added on reasoning alone:
   it gives the assumption list in the unattended escalation something to read.
 - The proxy search has two uses so far (2026-12-06, both inside unattended runs, gemma4 on local Ollama, about 20 s per web). Each search kept
