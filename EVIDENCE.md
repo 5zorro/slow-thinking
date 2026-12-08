@@ -104,10 +104,12 @@ ranks; and coding misses now start a log entry, so a streak can be read in codin
 - The unattended escalation (a fresh subagent lists the load-bearing assumptions so
   the run can go on) is untested. It was added after this week, on two grounds: the
   stops described in section 3, and the fresh reviewer's record in section 4.
+- Preferring a small local model at high temperature over subagents for the web is
+  untested: chosen on reasoning (no per-call cost, fresh by construction, temperature
+  control), not compared.
 - The "Assumes:" line in each log entry is untested. It was added on reasoning alone:
   it gives the assumption list in the unattended escalation something to read.
-- The proxy search has two uses so far (2026-12-06, both inside unattended legs of one
-  simulation project, gemma4 on local Ollama, about 20 s per web). Each search kept
+- The proxy search has two uses so far (2026-12-06, both inside unattended runs, gemma4 on local Ollama, about 20 s per web). Each search kept
   2 of its 8 starting words after the screen and backtest; the kept proxies' new
   predictions went 4 HIT, 1 MISS, and both searches ended in a decision card. The
   method worked twice, but the credit goes mostly to the agent: **every proxy that

@@ -69,7 +69,7 @@ Stop and hand the decision to the user only when:
 
 When a check after slow thinking misses, often nothing in view behaves like the
 question. Step 5 looked for an analogous case you already knew; this goes wide to find
-one you didn't. Early: two uses so far (see EVIDENCE.md).
+one you didn't. Early: see EVIDENCE.md for its uses so far.
 
 Example: in the 1990s, to time a loan for a cell-phone factory, use fax-machine
 adoption, an earlier device with the same network effect (each one is worth more as
@@ -87,9 +87,8 @@ more people own one) whose adoption curve is on record.
    ([joke-web](https://github.com/5zorro/joke-web)'s `scripts/blind_web.py` does this
    with Ollama). Without one, use a fresh subagent per word on the cheapest model at
    low effort (for Claude, Haiku), about 50 of them. The screening below is where the
-   thinking goes. In the first two uses, every surviving proxy came from your own 8
-   starting words; layer 2 helped name mechanisms and layer 3 mostly drifted (see
-   EVIDENCE.md). So screen your starting words as carefully as the web's.
+   thinking goes. Screen your own starting words as carefully as the web's
+   (EVIDENCE.md says why).
 3. **Screen every node.** It is a candidate only if you can name the mechanism it
    shares with the target, its known outcome (in data or a source you can name), and
    where it differs from the target, with the direction each difference should push
