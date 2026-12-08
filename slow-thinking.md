@@ -77,11 +77,12 @@ more people own one) whose adoption curve is on record.
 
 1. **Name the target and its driver:** the quantity or behaviour you can't predict, and
    the mechanism you believe drives it.
-2. **Build a blinded association web** around the target, following Step 2 of the
-   [joke-web](https://github.com/5zorro/joke-web) skill, the one home of that
-   procedure: your own starting words, then many fresh calls that never see the
-   target. Here the starting words are about 8 direct associations of the target
-   (objects, processes, earlier events, other fields). The screening below is where
+2. **Build a blinded association web** around the target, following
+   [Step 2 of the joke-web skill](https://github.com/5zorro/joke-web/blob/main/skills/joke-web/SKILL.md#step-2-build-the-web),
+   the one home of that procedure (its sizes, the blinding, who makes the calls):
+   your own starting words, then many fresh calls that never see the target. Here
+   the starting words are direct associations of the target (objects, processes,
+   earlier events, other fields). The screening below is where
    the thinking goes. Screen your own starting words as carefully as the web's
    (EVIDENCE.md says why).
 3. **Screen every node.** It is a candidate only if you can name the mechanism it
